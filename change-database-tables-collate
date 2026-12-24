@@ -43,7 +43,7 @@ readonly CHARSET=$3
 readonly COLLATE=$4
 
 echo "[1/2] backup database, wait please..."
-if [ "" != "$(mysqldump $DB_NAME > $DB_NAME-bkp.sql)" ]; then
+if ! mysqldump "$DB_NAME" > "$DB_NAME-bkp.sql" || [ ! -s "$DB_NAME-bkp.sql" ]; then
   echo "[!] backup database failed!"
   exit 1
 fi
